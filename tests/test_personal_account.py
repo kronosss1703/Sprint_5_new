@@ -44,4 +44,4 @@ class TestPersonalAccount:
         self.register_and_login(driver, wait)
         wait.until(EC.element_to_be_clickable(MainPageLocators.PERSONAL_ACCOUNT_BUTTON)).click()
         wait.until(EC.element_to_be_clickable(MainPageLocators.LOGO)).click()
-        assert wait.until(EC.visibility_of_element_located(MainPageLocators.ORDER_BUTTON)).is_displayed()
+        assert wait.until(EC.visibility_of_element_located(MainPageLocators.ORDER_BUTTON)).is_displayed()"# ready" 

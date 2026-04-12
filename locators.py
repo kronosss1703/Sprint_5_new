@@ -24,4 +24,4 @@ class AuthPageLocators:
 
 class AccountPageLocators:
     PROFILE_LINK = (By.CSS_SELECTOR, "a[href='/account/profile']")
-    LOGOUT_BUTTON = (By.CSS_SELECTOR, "button.Account_button__14Yp3")
+    LOGOUT_BUTTON = (By.CSS_SELECTOR, "button.Account_button__14Yp3")"# final" 

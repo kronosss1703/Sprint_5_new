@@ -57,4 +57,4 @@ class TestLogin:
         driver.find_element(*AuthPageLocators.PASSWORD_INPUT).send_keys("wrong")
         driver.find_element(*AuthPageLocators.LOGIN_BUTTON).click()
         error = wait.until(EC.visibility_of_element_located(AuthPageLocators.INCORRECT_PASSWORD_ERROR))
-        assert error.is_displayed()
+        assert error.is_displayed()"" 

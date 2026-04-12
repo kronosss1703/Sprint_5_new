@@ -15,4 +15,4 @@ def driver():
 
 @pytest.fixture
 def wait(driver):
-    return WebDriverWait(driver, 15)
+    return WebDriverWait(driver, 15)"" 
