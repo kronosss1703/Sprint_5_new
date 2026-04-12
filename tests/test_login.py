@@ -6,7 +6,7 @@ from data_generators import generate_unique_email, generate_password, generate_n
 class TestLogin:
     @pytest.fixture(autouse=True)
     def create_test_user(self, driver, wait):
-        self.test_email = generate_unique_email("user", "test", "5")
+        self.test_email = generate_unique_email()
         self.test_password = generate_password()
         self.test_name = generate_name()
         wait.until(EC.element_to_be_clickable(MainPageLocators.PERSONAL_ACCOUNT_BUTTON)).click()
@@ -50,3 +50,11 @@ class TestLogin:
         driver.find_element(*AuthPageLocators.PASSWORD_INPUT).send_keys(self.test_password)
         driver.find_element(*AuthPageLocators.LOGIN_BUTTON).click()
         assert wait.until(EC.visibility_of_element_located(MainPageLocators.ORDER_BUTTON)).is_displayed()
+
+    def test_incorrect_password_error(self, driver, wait):
+        wait.until(EC.element_to_be_clickable(MainPageLocators.LOGIN_BUTTON_MAIN)).click()
+        wait.until(EC.visibility_of_element_located(AuthPageLocators.EMAIL_INPUT)).send_keys(self.test_email)
+        driver.find_element(*AuthPageLocators.PASSWORD_INPUT).send_keys("wrong")
+        driver.find_element(*AuthPageLocators.LOGIN_BUTTON).click()
+        error = wait.until(EC.visibility_of_element_located(AuthPageLocators.INCORRECT_PASSWORD_ERROR))
+        assert error.is_displayed()
